@@ -1,4 +1,6 @@
-const racingLink = /^greyhound-racing\/market\/1.[0-9]+$/;
+import { parseTimeToDate } from "../../src/utils";
+
+const racingLink = /^greyhound-racing\/market\/(1.[0-9]+)$/;
 const timeRegex = /^([0-9]{2}):([0-9]{2})$/;
 
 describe("template spec", () => {
@@ -32,10 +34,14 @@ describe("template spec", () => {
           const text = $el.text().trim();
           const timeMatches = text.match(timeRegex);
           if (timeMatches) {
-            cy.task(
-              "log",
-              `Element index: ${index}, href: ${href} text: ${text}`
-            );
+            const dobj = parseTimeToDate(text);
+            if (dobj > new Date()) {
+              cy.task("log", {
+                market: matches[1],
+                text,
+                date: dobj.toString(),
+              });
+            }
           }
         }
       });

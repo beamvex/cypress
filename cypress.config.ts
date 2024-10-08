@@ -27,7 +27,9 @@ export default defineConfig({
         // Task to log messages to a file
         log(message) {
           // Append the message to the file
-          fs.appendFileSync(logsPath, `${message}\n`, { flag: "a+" });
+          fs.appendFileSync(logsPath, `${JSON.stringify(message)}\n`, {
+            flag: "a+",
+          });
 
           return null;
         },
