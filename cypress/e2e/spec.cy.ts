@@ -4,6 +4,22 @@ const racingLink = /^greyhound-racing\/market\/(1.[0-9]+)$/;
 const timeRegex = /^([0-9]{2}):([0-9]{2})$/;
 
 describe("template spec", () => {
+  it("can reac races", () => {
+    const customUserAgent =
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.121 Safari/537.36";
+
+    cy.visit(
+      "https://www.betfair.com/exchange/plus/greyhound-racing/market/1.234143851",
+      {
+        headers: {
+          "user-agent": customUserAgent,
+        },
+      }
+    );
+
+    cy.wait(30000);
+  });
+
   it("passes", () => {
     // Custom user agent string
     const customUserAgent =
