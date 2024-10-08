@@ -1,4 +1,5 @@
-const racingLink = /^\/greyhound-racing\/market\/1.[0-9]+$/;
+const racingLink = /^greyhound-racing\/market\/1.[0-9]+$/;
+const timeRegex = /^([0-9]{2}):([0-9]{2})$/;
 
 describe("template spec", () => {
   it("passes", () => {
@@ -27,8 +28,16 @@ describe("template spec", () => {
         const href = $el.attr("href");
         const matches = href?.match(racingLink);
 
-        const text = $el.text();
-        cy.task("log", `Element index: ${index}, href: ${href} text: ${text}`);
+        if (matches) {
+          const text = $el.text().trim();
+          const timeMatches = text.match(timeRegex);
+          if (timeMatches) {
+            cy.task(
+              "log",
+              `Element index: ${index}, href: ${href} text: ${text}`
+            );
+          }
+        }
       });
   });
 });
