@@ -1,3 +1,4 @@
+import { IRace } from "../../src/interfaces";
 import { parseTimeToDate } from "../../src/utils";
 
 const racingLink = /^greyhound-racing\/market\/(1.[0-9]+)$/;
@@ -23,7 +24,7 @@ describe("template spec", () => {
 
     cy.wait(3000);
 
-    const races = [];
+    const races: Array<IRace> = [];
 
     // Start from a parent element and traverse to children
     cy.get("a") // Start from the body element
@@ -46,7 +47,14 @@ describe("template spec", () => {
             }
           }
         }
+      })
+      .then(() => {
+        cy.log(JSON.stringify(races));
+        races.sort((a, b) => {
+          return parseTimeToDate(a.text) > parseTimeToDate(b.text) ? 1 : -1;
+        });
+        cy.log(JSON.stringify(races));
+        cy.writeFile("races.json", races);
       });
-    cy.writeFile("races.json", races);
   });
 });
